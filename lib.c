@@ -2,15 +2,22 @@
 ...
 */
 
-#include "_type.h"
+// pattern for docfuncs
+/*
+:brief: 
+:param: 
+:ret_val: 
+*/
 
+
+#include "_type.h"
 
 /*
 :brief: checks if a symbol is a digit:
 :param: char from ascii table:
 :ret_val: true | false:
 */
-bool is_digit(__u_char__ c)
+bool is_digit(u8 c)
 {
     return '0' <= c && c <= '9';
 }
@@ -20,7 +27,7 @@ bool is_digit(__u_char__ c)
 :param: char from ascii table:
 :ret_val: true | false:
 */
-bool is_space(__u_char__ c)
+bool is_space(u8 c)
 {
     return c == ' ';
 }
@@ -30,9 +37,9 @@ bool is_space(__u_char__ c)
 :param: pointer to a string 
 :ret_val: str size
 */
-__ull_int strsize(char *s)
+u64 strsize(char *s)
 {
-    __ull_int i = 0;
+    u64 i = 0;
     while (*s++ != '\0')
         i++;
 
@@ -44,14 +51,54 @@ __ull_int strsize(char *s)
 :param: base - number : n - power
 :ret_val: power of the number | if negative n => 0
 */
-__ull_int power(int base,  char n)
+u64 power(int base,  char n)
 {
     if (n < 0)
         return 0;
 
-    __ull_int p = 1;
-    for (; n > 0; --n)
+    u64 p = 1;
+    while (n--)
         p *= base;
 
     return p;
+}
+
+/*
+:brief: calculate the largest value
+:param: a & b - positive integers
+:ret_val: max value
+*/
+u64 max(u64 a, u64 b)
+{
+    return a > b ? a : b;
+}
+
+/*
+:brief: calculate the small value
+:param: a & b - positive integers
+:ret_val: min value
+*/
+u64 min(u64 a, u64 b)
+{
+    return max(a, b) == a ? b : a;
+}
+
+/*
+:brief: convert uppercase to lowercase
+:param: latin alphabet symbol
+:ret_val: lowercase symbol
+*/
+int to_lower(u8 c)
+{
+    return (c >= 'A' && c <= 'Z') ? c + 'a' - 'A' : c;
+}
+
+/*
+:brief: convert lowercase to uppercase
+:param: latin alphabet symbol
+:ret_val: uppercase symbol
+*/
+int to_upper(u8 c)
+{
+    return (c >= 'a' && c <= 'z') ? c + 'A' - 'a' : c;
 }

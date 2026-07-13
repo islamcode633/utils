@@ -1,13 +1,17 @@
 
 typedef int bool;
 
-typedef unsigned char __u_char__;
-typedef unsigned long long int __ull_int;
+typedef unsigned char u8;
+typedef unsigned long long u64;
 
 
-bool is_digit(__u_char__ c);
-bool is_space(__u_char__ c);
+bool is_digit(u8 c);
+bool is_space(u8 c);
+int to_lower(u8 c);
+int to_upper(u8 c);
 
-__ull_int power(int base,  char n);
+u64 power(int base,  char n);
+u64 max(u64 a, u64 b);
+u64 min(u64 a, u64 b);
 
-__ull_int strsize(char *s);
+u64 strsize(char *s);
