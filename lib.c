@@ -17,7 +17,7 @@
 :param: char from ascii table:
 :ret_val: true | false:
 */
-bool is_digit(u8 c)
+u8 is_digit(u8 c)
 {
     return '0' <= c && c <= '9';
 }
@@ -27,7 +27,7 @@ bool is_digit(u8 c)
 :param: char from ascii table:
 :ret_val: true | false:
 */
-bool is_space(u8 c)
+u8 is_space(u8 c)
 {
     return c == ' ';
 }
@@ -88,7 +88,7 @@ u64 min(u64 a, u64 b)
 :param: latin alphabet symbol
 :ret_val: lowercase symbol
 */
-int to_lower(u8 c)
+u8 to_lower(u8 c)
 {
     return (c >= 'A' && c <= 'Z') ? c + 'a' - 'A' : c;
 }
@@ -98,7 +98,7 @@ int to_lower(u8 c)
 :param: latin alphabet symbol
 :ret_val: uppercase symbol
 */
-int to_upper(u8 c)
+u8 to_upper(u8 c)
 {
     return (c >= 'a' && c <= 'z') ? c + 'A' - 'a' : c;
 }
