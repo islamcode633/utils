@@ -3,32 +3,13 @@
 */
 
 #include <stdio.h>
-#include "lib.c"
+#include "test.h"
 
-#define SUCCESS "True"
-#define FAILED  "False"
-#define fmt printf("---------\n")
-
-
-static inline void printer(char *name, u8 (*fp)(u8), const char *pdata_test);
-static inline struct test_case_params *get_next_tc();
-
-
-static struct test_case_params {
-    u8 *name;
-    u8 (*fp)(u8);
-    u8 *suite_data;
-};
-
-static struct test_case_params params[] = {
-    { "is_digit", is_digit, "0123456789-=!@#}|" },
-    { "is_space", is_space,  "1234 |!@#$" },
-    { "to_lower", to_lower, "ABCDEF|123!@456GWEL" },
-    { "to_upper", to_upper, "abcdef!|123456oiy" }
-};
-
-
-int main() {
+/*
+...
+*/
+void runner()
+{
     struct test_case_params *tc_is_digit, *tc_is_space,
                             *tc_to_lower, *tc_to_upper;
 
@@ -46,7 +27,7 @@ int main() {
 
     printf("10^48 = %ld\n-3^2 = %ld\n2^5 = %ld\n5^-2 = %ld\n4^4 = %ld\n", power(10, 48), power(-3, 2), \
     power(2, 5), power(5, -2), power(4, 4));
-
+    
     printf("max(10, 55) => %ld\n", max(10, 55));
     printf("max(60, 40) => %ld\n", max(60, 40));
     printf("min(56, 55) => %ld\n", min(56, 55));

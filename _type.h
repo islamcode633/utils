@@ -1,3 +1,6 @@
+/*
+...
+*/
 
 typedef unsigned char u8;
 typedef u8 bool;

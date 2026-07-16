@@ -23,7 +23,7 @@ u8 is_digit(u8 c)
 }
 
 /*
-:brief: The function checks if a symbol is a space:
+:brief: checks if a symbol is a space:
 :param: char from ascii table:
 :ret_val: true | false:
 */
@@ -61,6 +61,17 @@ u64 power(int base,  char n)
         p *= base;
 
     return p;
+}
+
+/*
+:brief: generation of a pseudo-random natural number
+:ret_val: 1 to 32768
+*/
+int rand()
+{
+    static int next = 0;
+    next = (next + 112340541 / 65536) % 32768;
+    return next;
 }
 
 /*
