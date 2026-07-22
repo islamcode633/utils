@@ -33,6 +33,9 @@ void runner()
     printf("min(56, 55) => %ld\n", min(56, 55));
     printf("min(60, 70) => %ld\n", min(60, 70));
 
+    char s[] = {'a','b','c','d','e','f'};
+    squeeze(s, 'd');
+    printf("%s\n", s);
 }
 
 /*

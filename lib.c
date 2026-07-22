@@ -17,7 +17,7 @@
 :param: char from ascii table:
 :ret_val: true | false:
 */
-u8 is_digit(u8 c)
+bool is_digit(int c)
 {
     return '0' <= c && c <= '9';
 }
@@ -27,11 +27,33 @@ u8 is_digit(u8 c)
 :param: char from ascii table:
 :ret_val: true | false:
 */
-u8 is_space(u8 c)
+bool is_space(int c)
 {
     return c == ' ';
 }
 
+/*
+:brief: convert uppercase to lowercase
+:param: latin alphabet symbol
+:ret_val: lowercase symbol
+*/
+u8 to_lower(u8 c)
+{
+    return (c >= 'A' && c <= 'Z') ? c + 'a' - 'A' : c;
+}
+
+/*
+:brief: convert lowercase to uppercase
+:param: latin alphabet symbol
+:ret_val: uppercase symbol
+*/
+u8 to_upper(u8 c)
+{
+    return (c >= 'a' && c <= 'z') ? c + 'A' - 'a' : c;
+}
+
+
+// string.h
 /*
 :brief: calculates the length of a string
 :param: pointer to a string 
@@ -46,6 +68,59 @@ u64 strsize(char *s)
     return i;
 }
 
+/*
+:brief: deletes a character in the original array
+:param: next - orig array, c - symbol that needs to be deleted
+:ret_val: NULL
+*/
+void squeeze(char *next, int c)
+{
+    for (char *current = next; *next != '\0'; next++)
+        if (*next != c)
+            *current++ = *next;
+    *next = '\0';
+}
+
+/*
+:brief: gluing two string into one, src large enough
+:param: src - the original string, tail - glued to the original one at the end
+:ret_val: NULL
+*/
+void join(char *src, const char *tail)
+{
+    while (*src != '\0')
+        src++;
+
+    while (*tail != '\0')
+        *src++ = *tail++;
+
+    *src = '\0';
+}
+
+/*
+:brief: converts symbolic digits to a number
+:param: s - pointer to an array of characters(digits)
+:ret_val: an integer
+*/
+int atoi(const char *s)
+{
+    int i, num, sign;
+
+    for (i = 0; is_space(*s); s++)
+        ;
+
+    sign = (*s == '-') ? -1 : 1;
+    if (*s == '-' || *s == '+')
+        s++;
+
+    for (num = 0; is_digit(*s); s++)
+        num = 10 * num + (*s - '0');
+
+    return sign * num;
+}
+
+
+// math.h
 /*
 :brief: raises a number to a power
 :param: base - number : n - power
@@ -92,24 +167,4 @@ u64 max(u64 a, u64 b)
 u64 min(u64 a, u64 b)
 {
     return max(a, b) == a ? b : a;
-}
-
-/*
-:brief: convert uppercase to lowercase
-:param: latin alphabet symbol
-:ret_val: lowercase symbol
-*/
-u8 to_lower(u8 c)
-{
-    return (c >= 'A' && c <= 'Z') ? c + 'a' - 'A' : c;
-}
-
-/*
-:brief: convert lowercase to uppercase
-:param: latin alphabet symbol
-:ret_val: uppercase symbol
-*/
-u8 to_upper(u8 c)
-{
-    return (c >= 'a' && c <= 'z') ? c + 'A' - 'a' : c;
 }
