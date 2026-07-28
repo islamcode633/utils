@@ -2,7 +2,12 @@
 ...
 */
 
-#define _NULL (void*)0
+#define _NULL   (void*)0
+#define EOF     (-1)
+#define NFILES  20
+
+
+
 
 typedef unsigned char u8;
 typedef u8 bool;
