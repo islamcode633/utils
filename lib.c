@@ -168,3 +168,21 @@ u64 min(u64 a, u64 b)
 {
     return max(a, b) == a ? b : a;
 }
+
+/* return absolute integer value */
+int abs(int n)
+{
+    return abs_value(n);
+}
+
+/* return absolute double value */
+double fabs(double n)
+{
+    return abs_value(n);
+}
+
+/* return absolute long int value */
+long int labs(long int n)
+{
+    return abs_value(n);
+}
