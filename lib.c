@@ -17,7 +17,7 @@
 :param: char from ascii table:
 :ret_val: true | false:
 */
-bool is_digit(int c)
+bool _is_digit(int c)
 {
     return '0' <= c && c <= '9';
 }
@@ -27,7 +27,7 @@ bool is_digit(int c)
 :param: char from ascii table:
 :ret_val: true | false:
 */
-bool is_space(int c)
+bool _is_space(int c)
 {
     return c == ' ';
 }
@@ -37,7 +37,7 @@ bool is_space(int c)
 :param: latin alphabet symbol
 :ret_val: lowercase symbol
 */
-u8 to_lower(u8 c)
+u8 _to_lower(u8 c)
 {
     return (c >= 'A' && c <= 'Z') ? c + 'a' - 'A' : c;
 }
@@ -47,7 +47,7 @@ u8 to_lower(u8 c)
 :param: latin alphabet symbol
 :ret_val: uppercase symbol
 */
-u8 to_upper(u8 c)
+u8 _to_upper(u8 c)
 {
     return (c >= 'a' && c <= 'z') ? c + 'A' - 'a' : c;
 }
@@ -59,7 +59,7 @@ u8 to_upper(u8 c)
 :param: pointer to a string 
 :ret_val: str size
 */
-u64 strsize(char *s)
+u64 _strsize(char *s)
 {
     u64 i = 0;
     while (*s++ != '\0')
@@ -73,7 +73,7 @@ u64 strsize(char *s)
 :param: next - orig array, c - symbol that needs to be deleted
 :ret_val: NULL
 */
-void squeeze(char *next, int c)
+void _squeeze(char *next, int c)
 {
     for (char *current = next; *next != '\0'; next++)
         if (*next != c)
@@ -86,7 +86,7 @@ void squeeze(char *next, int c)
 :param: src - the original string, tail - glued to the original one at the end
 :ret_val: NULL
 */
-void join(char *src, const char *tail)
+void _join(char *src, const char *tail)
 {
     while (*src != '\0')
         src++;
@@ -102,7 +102,7 @@ void join(char *src, const char *tail)
 :param: s - pointer to an array of characters(digits)
 :ret_val: an integer
 */
-int atoi(const char *s)
+int _atoi(const char *s)
 {
     int i, num, sign;
 
@@ -126,7 +126,7 @@ int atoi(const char *s)
 :param: base - number : n - power
 :ret_val: power of the number | if negative n => 0
 */
-u64 power(int base,  char n)
+u64 _power(int base,  char n)
 {
     if (n < 0)
         return 0;
@@ -142,7 +142,7 @@ u64 power(int base,  char n)
 :brief: generation of a pseudo-random natural number
 :ret_val: 1 to 32768
 */
-int rand()
+int _rand()
 {
     static int next = 0;
     next = (next + 112340541 / 65536) % 32768;
@@ -154,7 +154,7 @@ int rand()
 :param: a & b - positive integers
 :ret_val: max value
 */
-u64 max(u64 a, u64 b)
+u64 _max(u64 a, u64 b)
 {
     return a > b ? a : b;
 }
@@ -164,25 +164,25 @@ u64 max(u64 a, u64 b)
 :param: a & b - positive integers
 :ret_val: min value
 */
-u64 min(u64 a, u64 b)
+u64 _min(u64 a, u64 b)
 {
-    return max(a, b) == a ? b : a;
+    return _max(a, b) == a ? b : a;
 }
 
 /* return absolute integer value */
-int abs(int n)
+int _abs(int n)
 {
     return abs_value(n);
 }
 
 /* return absolute double value */
-double fabs(double n)
+double _fabs(double n)
 {
     return abs_value(n);
 }
 
 /* return absolute long int value */
-long int labs(long int n)
+long int _labs(long int n)
 {
     return abs_value(n);
 }
