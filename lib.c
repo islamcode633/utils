@@ -106,17 +106,57 @@ int _atoi(const char *s)
 {
     int i, num, sign;
 
-    for (i = 0; is_space(*s); s++)
+    for (i = 0; _is_space(*s); s++)
         ;
 
     sign = (*s == '-') ? -1 : 1;
     if (*s == '-' || *s == '+')
         s++;
 
-    for (num = 0; is_digit(*s); s++)
+    for (num = 0; _is_digit(*s); s++)
         num = 10 * num + (*s - '0');
 
     return sign * num;
+}
+
+/*
+:brief: conversion from number to symbolic digits
+:param: n - number, s - array symbol digit
+:ret_val: NULL
+*/
+void _itoa(int n, char *s)
+{
+    int sign;
+
+    if ((sign = n) < 0)
+        n = -n;
+
+    char *digit = s;
+    do
+        *digit++ = n % 10 + '0';
+    while ((n /= 10) > 0);
+
+    if (sign < 0)
+        *digit++ = '-';
+    *digit = '\0';
+
+    _reverse(s);
+}
+
+/*
+:brief: reversing an object on the spot
+:param: s - array of digit characters in the wrong order
+:ret_val: NULL
+*/
+void _reverse(char s[])
+{
+    char tmp;
+    for (int i = 0, j = _strsize(s) - 1; j > i; i++, j--)
+    {
+        tmp = s[i];
+        s[i] = s[j];
+        s[j] = tmp;
+    }
 }
 
 

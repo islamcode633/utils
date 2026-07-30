@@ -2,9 +2,9 @@
 ...
 */
 
-#define _NULL   (void*)0
-#define _EOF     (-1)
-#define _NFILES  20
+#define _NULL       (void*)0
+#define _EOF        (-1)
+#define _NFILES     20
 
 
 typedef unsigned char u8;
@@ -32,3 +32,5 @@ u64 _strsize(char *s);
 void _squeeze(char *next, int c);
 void _join(char *src, const char *tail); // not safe work
 int _atoi(const char *s);
+void _itoa(int n, char *s);
+void _reverse(char s[]);
