@@ -29,7 +29,7 @@ bool _is_digit(int c)
 */
 bool _is_space(int c)
 {
-    return c == ' ';
+    return c == ' ' || c == '\t' || c == '\n';
 }
 
 /*
@@ -157,6 +157,24 @@ void _reverse(char s[])
         s[i] = s[j];
         s[j] = tmp;
     }
+}
+
+/*
+:brief: delete tabs, spaces, and line breaks
+:param: s - array symbols
+:ret_val: last index
+*/
+int _rtrim(char s[])
+{
+    int len = _strsize(s);
+    if (!len) return len;
+
+    int n;
+    for (n = len - 1; _is_space(s[n]); n--)
+        ;
+
+    s[n + 1] = '\0';
+    return n;
 }
 
 
