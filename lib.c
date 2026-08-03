@@ -98,15 +98,26 @@ void _join(char *src, const char *tail)
 }
 
 /*
+:brief: copy data from src to dst
+:param: dst - purpose, src - source
+:ret_val: NULL
+*/
+void _strcpy(char *dst, char *src)
+{
+    while (*dst++ = *src++)
+        ;
+}
+
+/*
 :brief: converts symbolic digits to a number
 :param: s - pointer to an array of characters(digits)
 :ret_val: an integer
 */
 int _atoi(const char *s)
 {
-    int i, num, sign;
+    int num, sign;
 
-    for (i = 0; _is_space(*s); s++)
+    for (int i = 0; _is_space(*s); s++)
         ;
 
     sign = (*s == '-') ? -1 : 1;
@@ -141,6 +152,30 @@ void _itoa(int n, char *s)
     *digit = '\0';
 
     _reverse(s);
+}
+
+/*
+:brief: like atoi only with big integer notations
+:param: s - pointer to an array of characters(digits)
+:ret_val: long number
+*/
+long _atol(const char *s)
+{
+    long num, sign = 0;
+
+    while (_is_space(*s))
+        s++;
+
+    if (*s == '-')
+    {
+        s++;
+        sign = 1;
+    }
+
+    for (num = 0; _is_digit(*s); s++)
+        num = 10 * num + (*s - '0');
+
+    return sign ? -num : num;
 }
 
 /*
