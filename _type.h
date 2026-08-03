@@ -33,5 +33,6 @@ void _squeeze(char *next, int c);
 void _join(char *src, const char *tail); // not safe work
 int _atoi(const char *s);
 void _itoa(int n, char *s);
+double _atof(char s[]);
 void _reverse(char s[]);
 int _rtrim(char s[]);

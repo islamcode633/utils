@@ -144,6 +144,36 @@ void _itoa(int n, char *s)
 }
 
 /*
+:brief: converts the string representation of a fractional number to a real number
+:param: s - array symbols digits
+:ret_val: real number
+*/
+double _atof(char s[])
+{
+    int i, sign;
+    double val, power;
+
+    for (i = 0; _is_space(s[i]); i++)
+        ;
+
+    sign = (s[i] == '-') ? -1 : 1;
+    if (s[i] == '-' || s[i] == '+') i++;
+
+    for (val = 0.0; _is_digit(s[i]); i++)
+        val = 10.0 * val + (s[i] - '0');
+
+    if (s[i] == '.') i++;
+
+    for (power = 1.0; _is_digit(s[i]); i++)
+    {
+        val = 10.0 * val + (s[i] - '0');
+        power *= 10.0;
+    }
+
+    return sign * val / power;
+}
+
+/*
 :brief: reversing an object on the spot
 :param: s - array of digit characters in the wrong order
 :ret_val: NULL
@@ -204,6 +234,7 @@ int _rand()
 {
     static int next = 0;
     next = (next + 112340541 / 65536) % 32768;
+
     return next;
 }
 
