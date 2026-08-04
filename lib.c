@@ -12,9 +12,10 @@
 
 #include "_type.h"
 
+//ctype.h
 /*
 :brief: checks if a symbol is a digit:
-:param: char from ascii table:
+:param: c - symbol from ASCII table
 :ret_val: true | false:
 */
 bool _is_digit(int c)
@@ -24,7 +25,7 @@ bool _is_digit(int c)
 
 /*
 :brief: checks if a symbol is a space:
-:param: char from ascii table:
+:param: c - symbol from ASCII table
 :ret_val: true | false:
 */
 bool _is_space(int c)
@@ -39,7 +40,7 @@ bool _is_space(int c)
 */
 u8 _to_lower(u8 c)
 {
-    return (c >= 'A' && c <= 'Z') ? c + 'a' - 'A' : c;
+    return _is_upper(c) ? c + 'a' - 'A' : c;
 }
 
 /*
@@ -49,7 +50,108 @@ u8 _to_lower(u8 c)
 */
 u8 _to_upper(u8 c)
 {
-    return (c >= 'a' && c <= 'z') ? c + 'A' - 'a' : c;
+    return _is_lower(c) ? c + 'A' - 'a' : c;
+}
+
+/*
+:brief: true if a character is a space (blank) or a tab
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_blank(int c)
+{
+    return c == ' ' || c == '\t';
+}
+
+/*
+:brief: true if a character is an uppercase letter
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_upper(int c)
+{
+    return c >= 'A' && c <= 'Z';
+}
+
+/*
+:brief: true if a character is an lowercase letter
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_lower(int c)
+{
+    return c >= 'a' && c <= 'z';
+}
+
+/*
+:brief: true if the character is alphanumeric
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_alnum(int c)
+{
+    return _is_upper(c) || _is_lower(c) || _is_digit(c);
+}
+
+/*
+:brief:  true) if a character is an alphabet letter (A-z)
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_alpha(int c)
+{
+    return _is_upper(c) || _is_lower(c);
+}
+
+/*
+:brief:  true if the character is a punctuation character
+ punctuation character - !"#$%&'()* and etc...
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_punct(int c)
+{
+    return _is_alnum(c) || _is_space(c) ?  0 : 1;
+}
+
+/*
+:brief: true if a character is a control character
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_cntrl(int c)
+{
+    return 0 <= c && c <= 31 || c == 127 ? 1 : 0;
+}
+
+/*
+:brief: true if a character is printable symbol
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_print(int c)
+{
+    return !(_is_cntrl(c)) ? 1 : 0;
+}
+
+/*
+:brief: if a character is a graphical representation
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_graph(int c)
+{
+    return _is_cntrl(c) || _is_blank(c) ? 0 : 1;
+}
+
+/*
+:brief: if a character is a "hexadecimal digit"
+:param: c - symbol from ASCII table
+:ret_val: 1 or 0
+*/
+bool _is_xdigit(int c)
+{
+    return _is_digit(c) || HEX_REPR(c) ? 1 : 0;
 }
 
 
@@ -242,6 +344,52 @@ int _rtrim(char s[])
     return n;
 }
 
+/*
+:brief: pointer to the first occurrence of the character c in the string s
+:param: s - symbols array, c - the character to find in s
+:ret_val: ptr to char
+*/
+char *_index(char *s, char c)
+{
+    while (*s)
+    {
+        if (*s == c) return s;
+        s++;
+    }
+
+    return _NULL;
+}
+
+/*
+:brief: pointer to the last occurrence of the character c in the string s
+:param: s - symbols array, c - the last character to find in s
+:ret_val: ptr to last character in s
+*/
+char *_rindex(char *s, char c)
+{
+    char *idx_of_last_character = _NULL;
+
+    while (*s)
+    {
+        if (*s == c)
+            idx_of_last_character = s;
+        s++;
+    }
+
+    return idx_of_last_character;
+}
+
+/*
+:brief: byte-by-byte copying
+:param: dst - to copy, src - from copy, n - how much bytes
+:ret_val: NULL
+*/
+void _bcopy(char *dst, char *src, u64 n)
+{
+    while (n--)
+        *dst++ = *src++;
+}
+
 
 // math.h
 /*
@@ -267,6 +415,7 @@ u64 _power(int base,  char n)
 */
 int _rand()
 {
+    //FIXME
     static int next = 0;
     next = (next + 112340541 / 65536) % 32768;
 
