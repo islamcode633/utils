@@ -38,7 +38,7 @@ bool _is_space(int c)
 :param: latin alphabet symbol
 :ret_val: lowercase symbol
 */
-u8 _to_lower(u8 c)
+_u_char _to_lower(_u_char c)
 {
     return _is_upper(c) ? c + 'a' - 'A' : c;
 }
@@ -48,7 +48,7 @@ u8 _to_lower(u8 c)
 :param: latin alphabet symbol
 :ret_val: uppercase symbol
 */
-u8 _to_upper(u8 c)
+_u_char _to_upper(_u_char c)
 {
     return _is_lower(c) ? c + 'A' - 'a' : c;
 }
@@ -161,9 +161,9 @@ bool _is_xdigit(int c)
 :param: pointer to a string 
 :ret_val: str size
 */
-u64 _strsize(char *s)
+_u_long _strsize(char *s)
 {
-    u64 i = 0;
+    _u_long i = 0;
     while (*s++ != '\0')
         i++;
 
@@ -384,7 +384,7 @@ char *_rindex(char *s, char c)
 :param: dst - to copy, src - from copy, n - how much bytes
 :ret_val: NULL
 */
-void _bcopy(char *dst, char *src, u64 n)
+void _bcopy(char *dst, char *src, _u_long n)
 {
     while (n--)
         *dst++ = *src++;
@@ -397,12 +397,12 @@ void _bcopy(char *dst, char *src, u64 n)
 :param: base - number : n - power
 :ret_val: power of the number | if negative n => 0
 */
-u64 _power(int base,  char n)
+_u_long _power(int base,  int n)
 {
     if (n < 0)
         return 0;
 
-    u64 p = 1;
+    _u_long p = 1;
     while (n--)
         p *= base;
 
@@ -427,7 +427,7 @@ int _rand()
 :param: a & b - positive integers
 :ret_val: max value
 */
-u64 _max(u64 a, u64 b)
+_u_long _max(_u_long a, _u_long b)
 {
     return a > b ? a : b;
 }
@@ -437,25 +437,44 @@ u64 _max(u64 a, u64 b)
 :param: a & b - positive integers
 :ret_val: min value
 */
-u64 _min(u64 a, u64 b)
+_u_long _min(_u_long a, _u_long b)
 {
     return _max(a, b) == a ? b : a;
 }
 
-/* return absolute integer value */
+/* absolute integer value */
 int _abs(int n)
 {
     return abs_value(n);
 }
 
-/* return absolute double value */
+/* absolute double value */
 double _fabs(double n)
 {
     return abs_value(n);
 }
 
-/* return absolute long int value */
+/* absolute long int value */
 long int _labs(long int n)
 {
     return abs_value(n);
+}
+
+/*
+:INFO: _floor() & _ceil() are defined on the set of natural numbers
+ N = { 0, 1, 2 ... n}
+rounding smaller
+*/
+double _floor(double num)
+{
+    return (double)(int)num;
+}
+
+/* rounding large */
+double _ceil(double num)
+{
+    if (num - (int)num > 0.0)
+        return _floor(num) + 1.0;
+
+    return num;
 }
