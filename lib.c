@@ -12,6 +12,9 @@
 
 #include "_type.h"
 
+
+static _u_long next = 1;
+
 //ctype.h
 /*
 :brief: checks if a symbol is a digit:
@@ -327,9 +330,9 @@ void _reverse(char s[])
 }
 
 /*
-:brief: delete tabs, spaces, and line breaks
+:brief: ignore tabs, spaces, and line breaks from the end of a line
 :param: s - array symbols
-:ret_val: last index
+:ret_val: index of the last character
 */
 int _rtrim(char s[])
 {
@@ -340,9 +343,25 @@ int _rtrim(char s[])
     for (n = len - 1; _is_space(s[n]); n--)
         ;
 
-    s[n + 1] = '\0';
     return n;
 }
+
+/*
+:brief: ignore tabs, spaces, and line breaks from the beginning of a line
+:param: s - array symbols
+:ret_val: index of the first character
+*/
+int _ltrim(char s[])
+{
+    if (!_strsize(s)) return 0;
+
+    int n;
+    for (n = 0; _is_space(s[n]); n++)
+        ;
+
+    return n;
+}
+
 
 /*
 :brief: pointer to the first occurrence of the character c in the string s
@@ -411,15 +430,15 @@ _u_long _power(int base,  int n)
 
 /*
 :brief: generation of a pseudo-random natural number
-:ret_val: 1 to 32768
+:ret_val: [0...32768]
 */
 int _rand()
 {
-    //FIXME
-    static int next = 0;
-    next = (next + 112340541 / 65536) % 32768;
+    extern _u_long next;
 
-    return next;
+    next = next * 11035 + 12345;
+    int res = (unsigned int)(next / 65536) % 32768;
+    return  (res + 1) & 0xFFF;
 }
 
 /*
