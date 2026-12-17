@@ -12,16 +12,17 @@
 #define HEX_REPR(c) ((65 <= c) && (c <= 70) || (97 <= c) && (c <= 102))
 #define abs_value(n) n < 0 ? -n : n
 
-typedef unsigned char _u_char;
-typedef _u_char bool;
-typedef unsigned long long _u_long;
-typedef unsigned short int _u_short;
+typedef unsigned char _u8;
+typedef _u8 bool;
+typedef unsigned long long _u64;
+typedef unsigned short int _u16;
+typedef unsigned int _u32;
 
 //ctype.c
 bool _is_digit(int c);
 bool _is_space(int c);
-_u_char _to_lower(_u_char c);
-_u_char _to_upper(_u_char c);
+_u8 _to_lower(_u8 c);
+_u8 _to_upper(_u8 c);
 bool _is_blank(int c);
 bool _is_upper(int c);
 bool _is_lower(int c);
@@ -34,9 +35,9 @@ bool _is_graph(int c);
 bool _is_xdigit(int c);
 
 //math.c
-_u_long _power(int base,  int n);
-_u_long _max(_u_long a, _u_long b);
-_u_long _min(_u_long a, _u_long b);
+_u64 _power(int base,  int n);
+_u64 _max(_u64 a, _u64 b);
+_u64 _min(_u64 a, _u64 b);
 int _rand();
 int _abs(int n);
 double _fabs(double n);
@@ -45,7 +46,7 @@ double _floor(double num);
 double _ceil(double num);
 
 //string.h
-_u_long _strsize(char *s);
+_u64 _strsize(char *s);
 void _squeeze(char *next, int c);
 void _join(char *src, const char *tail); // not safe work
 void _strcpy(char *dst, char *src);
@@ -58,4 +59,4 @@ int _rtrim(char s[]);
 int _ltrim(char s[]);
 char *_index(char *s, char c);
 char *_rindex(char *s, char c);
-void _bcopy(char *dst, char *src, _u_long n);
+void _bcopy(char *dst, char *src, _u64 n);
