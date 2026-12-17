@@ -50,7 +50,7 @@ static inline struct test_case_params *get_next_tc()
 /*
 add polymorphic parameterization
 */
-static inline void printer(char *name, u8 (*fp)(u8), const char *pdata_test)
+static inline void printer(char *name, _u8 (*fp)(_u8), const char *pdata_test)
 {
     // fix: skip the first element of test data in the terminal
     fmt;

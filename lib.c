@@ -13,7 +13,7 @@
 #include "_type.h"
 
 
-static _u_long next = 1;
+static _u64 next = 1;
 
 //ctype.h
 /*
@@ -41,7 +41,7 @@ bool _is_space(int c)
 :param: latin alphabet symbol
 :ret_val: lowercase symbol
 */
-_u_char _to_lower(_u_char c)
+_u8 _to_lower(_u8 c)
 {
     return _is_upper(c) ? c + 'a' - 'A' : c;
 }
@@ -51,7 +51,7 @@ _u_char _to_lower(_u_char c)
 :param: latin alphabet symbol
 :ret_val: uppercase symbol
 */
-_u_char _to_upper(_u_char c)
+_u8 _to_upper(_u8 c)
 {
     return _is_lower(c) ? c + 'A' - 'a' : c;
 }
@@ -164,9 +164,9 @@ bool _is_xdigit(int c)
 :param: pointer to a string 
 :ret_val: str size
 */
-_u_long _strsize(char *s)
+_u64 _strsize(char *s)
 {
-    _u_long i = 0;
+    _u64 i = 0;
     while (*s++ != '\0')
         i++;
 
@@ -403,7 +403,7 @@ char *_rindex(char *s, char c)
 :param: dst - to copy, src - from copy, n - how much bytes
 :ret_val: NULL
 */
-void _bcopy(char *dst, char *src, _u_long n)
+void _bcopy(char *dst, char *src, _u64 n)
 {
     while (n--)
         *dst++ = *src++;
@@ -416,12 +416,12 @@ void _bcopy(char *dst, char *src, _u_long n)
 :param: base - number : n - power
 :ret_val: power of the number | if negative n => 0
 */
-_u_long _power(int base,  int n)
+_u64 _power(int base,  int n)
 {
     if (n < 0)
         return 0;
 
-    _u_long p = 1;
+    _u64 p = 1;
     while (n--)
         p *= base;
 
@@ -434,7 +434,7 @@ _u_long _power(int base,  int n)
 */
 int _rand()
 {
-    extern _u_long next;
+    extern _u64 next;
 
     next = next * 11035 + 12345;
     int res = (unsigned int)(next / 65536) % 32768;
@@ -446,7 +446,7 @@ int _rand()
 :param: a & b - positive integers
 :ret_val: max value
 */
-_u_long _max(_u_long a, _u_long b)
+_u64 _max(_u64 a, _u64 b)
 {
     return a > b ? a : b;
 }
@@ -456,7 +456,7 @@ _u_long _max(_u_long a, _u_long b)
 :param: a & b - positive integers
 :ret_val: min value
 */
-_u_long _min(_u_long a, _u_long b)
+_u64 _min(_u64 a, _u64 b)
 {
     return _max(a, b) == a ? b : a;
 }
