@@ -409,6 +409,23 @@ void _bcopy(char *dst, char *src, _u64 n)
         *dst++ = *src++;
 }
 
+/*
+:brief: comparing string s with t
+:param: s - pointer to immutable array, t - original immutable array
+:ret_val: if s == t -> 0 or s < t -> -n or s > t -> n
+*/
+int _strcmp(const char *s, const char *t)
+{
+    while (*s == *t)
+    {
+        if (*s == '\0')
+            return 0;
+        s++;
+        t++;
+    }
+    return *s - *t;
+}
+
 
 // math.h
 /*

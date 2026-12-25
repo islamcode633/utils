@@ -44,6 +44,7 @@ double _fabs(double n);
 long int _labs(long int n);
 double _floor(double num);
 double _ceil(double num);
+_u32 _sqrti(_u32 num); // to write
 
 //string.h
 _u64 _strsize(char *s);
@@ -60,3 +61,4 @@ int _ltrim(char s[]);
 char *_index(char *s, char c);
 char *_rindex(char *s, char c);
 void _bcopy(char *dst, char *src, _u64 n);
+int _strcmp(const char *s, const char *t);
