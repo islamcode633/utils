@@ -44,7 +44,7 @@ double _fabs(double n);
 long int _labs(long int n);
 double _floor(double num);
 double _ceil(double num);
-_u32 _sqrti(_u32 num); // to write
+
 
 //string.h
 _u64 _strsize(char *s);
