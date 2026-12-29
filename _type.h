@@ -18,6 +18,9 @@ typedef unsigned long long _u64;
 typedef unsigned short int _u16;
 typedef unsigned int _u32;
 
+// utils.c
+void write_lines(char * linetptr, int line_cnt); // unit test
+
 //ctype.c
 bool _is_digit(int c);
 bool _is_space(int c);

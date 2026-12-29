@@ -15,6 +15,15 @@
 
 static _u64 next = 1;
 
+
+// utils.c
+void write_lines(char * linetptr, int line_cnt)
+{
+    while (line_cnt-- > 0)
+        printf("%s\n", *linetptr++);
+}
+
+
 //ctype.h
 /*
 :brief: checks if a symbol is a digit:
