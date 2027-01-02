@@ -1,4 +1,4 @@
-// Minimal version of the Unix utility echo
+// Minimal version of the Unix utility cat
 
 #include <unistd.h>
 #include "_type.h"
