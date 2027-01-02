@@ -4,7 +4,10 @@
 
 #define _NULL       (void*)0
 #define _EOF        (-1)
-#define _NFILES     20
+#define _NFILES     20  // numbers of files
+#define _SIZE       512 // bytes
+#define _STDIN      0
+#define _STDOUT     1
 
 #define LEFT_BIT_SHIFT(num) 1 << num
 #define RIGHT_BIT_SHIFT(num) num >> 1
